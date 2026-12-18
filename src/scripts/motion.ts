@@ -29,11 +29,13 @@ function initHero() {
   const words = hero.querySelectorAll<HTMLElement>('.hero-word-inner');
   const lead = hero.querySelector<HTMLElement>('.hero-lead');
   const actions = hero.querySelector<HTMLElement>('.hero-actions');
+  const scrollCue = hero.querySelector<HTMLElement>('.hero-scroll');
   const canvas = hero.querySelector<HTMLElement>('[data-lattice-canvas]');
 
   if (title) utils.set(title, { opacity: 1 });
   if (lead) utils.set(lead, { opacity: 0, translateY: 16 });
   if (actions) utils.set(actions, { opacity: 0, translateY: 16 });
+  if (scrollCue) utils.set(scrollCue, { opacity: 0, translateY: 10 });
   utils.set(words, { translateY: '112%', rotate: 2 });
 
   const timeline = createTimeline({ defaults: { ease: 'outQuad' } });
@@ -43,6 +45,7 @@ function initHero() {
   );
   if (lead) timeline.add(lead, { opacity: [0, 1], translateY: [16, 0], duration: 700 }, '-=620');
   if (actions) timeline.add(actions, { opacity: [0, 1], translateY: [16, 0], duration: 700 }, '-=540');
+  if (scrollCue) timeline.add(scrollCue, { opacity: [0, 1], translateY: [10, 0], duration: 700 }, '-=420');
 
   const copy = hero.querySelector<HTMLElement>('.hero-copy');
   if (copy) {

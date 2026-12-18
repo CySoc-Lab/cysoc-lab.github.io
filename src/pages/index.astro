@@ -15,7 +15,7 @@ const pis = piPeople();
     beforeColor="#fbfaf7"
     gradient={['#e8ecf8', '#b7c6f0', '#5c7de0', '#2f54d8']}
     afterColor="#17181b"
-    scrollLength={2.4}
+    scrollLength={2.0}
     waveHeight={0.6}
     waveWidth={0.34}
     wavePosition={0.5}
@@ -30,7 +30,7 @@ const pis = piPeople();
     afterPosition="center"
     fontSize={88}
     tabletFontSize={60}
-    phoneFontSize={42}
+    phoneFontSize={44}
     fontWeight={600}
     fontFamily="'Schibsted Grotesk', ui-sans-serif, system-ui, sans-serif"
     letterSpacing="-0.05em"
@@ -47,7 +47,7 @@ const pis = piPeople();
         </div>
         <div>
           <p class="section-lead">
-            CySoc (<strong>Cy</strong>bersecurity and <strong>SOC</strong>ial Systems) Lab is an interdisciplinary
+            CYSOC (<strong>Cy</strong>bersecurity and <strong>SOC</strong>ial Systems) Lab is an interdisciplinary
             group exploring the intersection of cybersecurity, quantum computing, and social systems. Our work
             integrates machine learning, quantum-inspired algorithms, and trust modelling to address modern
             challenges in cybersecurity and online social systems.
@@ -86,14 +86,9 @@ const pis = piPeople();
         <div class="section-head-left">
           <p class="section-num mono">01</p>
           <p class="section-index"><span class="mono">01 /</span> <span data-scramble>Research</span></p>
-          <p class="section-meta mono">05 AREAS · ACTIVE</p>
         </div>
         <div>
-          <h2 class="section-title">Five areas. One connected problem space.</h2>
-          <p class="section-lead">
-            From quantum-resilient defence to the dynamics of online trust, our work spans the technical and
-            human layers of digital systems.
-          </p>
+          <h2 class="section-title">What we work on.</h2>
         </div>
       </div>
 
@@ -111,28 +106,7 @@ const pis = piPeople();
           ))}
         </div>
 
-        <aside class="research-aside" data-research-aside>
-          <div class="research-aside-sticky">
-            <div class="index-readout">
-              <div class="index-readout-top mono">
-                <span class="index-readout-dot" aria-hidden="true"></span>
-                <span>INDEX / ACTIVE</span>
-                <span class="index-readout-live">LIVE</span>
-              </div>
-              <p class="index-readout-num mono" data-research-num>01</p>
-              <p class="index-readout-title" data-research-title>Cybercrime &amp; Quantum-Resilient Security</p>
-              <div class="index-readout-bar" aria-hidden="true">
-                {researchAreas.map((_, i) => (
-                  <span class:list={['index-readout-seg', { active: i === 0 }]} data-research-seg={i}></span>
-                ))}
-              </div>
-              <div class="index-readout-foot mono">
-                <span>{String(researchAreas.length).padStart(2, '0')} AREAS</span>
-                <span>GIFT CITY</span>
-              </div>
-            </div>
-          </div>
-        </aside>
+
       </div>
     </div>
   </section>
@@ -235,12 +209,8 @@ const pis = piPeople();
 </Base>
 
 <script>
-  // Research rows drive the lattice cluster + index readout.
+  // Research rows drive the lattice cluster (and active state).
   const rows = Array.from(document.querySelectorAll<HTMLElement>('[data-research-list] [data-cluster]'));
-  const numEl = document.querySelector<HTMLElement>('[data-research-num]');
-  const titleEl = document.querySelector<HTMLElement>('[data-research-title]');
-  const segs = Array.from(document.querySelectorAll<HTMLElement>('[data-research-seg]'));
-  const titles = rows.map((row) => row.querySelector('.research-title')?.textContent?.trim() || '');
 
   const setCluster = (value: number | null) => {
     const fn = (window as any).__cysocSetCluster;
@@ -254,11 +224,7 @@ const pis = piPeople();
     row?.setAttribute('data-active', '');
     active = row;
     if (!row) return;
-    const cluster = Number(row.dataset.cluster);
-    setCluster(cluster);
-    if (numEl) numEl.textContent = String(cluster + 1).padStart(2, '0');
-    if (titleEl) titleEl.textContent = titles[cluster] || '';
-    segs.forEach((seg, i) => seg.classList.toggle('active', i <= cluster));
+    setCluster(Number(row.dataset.cluster));
   };
 
   const io = new IntersectionObserver(
@@ -315,31 +281,15 @@ const pis = piPeople();
   /* Research */
   .research-layout {
     display: grid;
-    grid-template-columns: minmax(0, 1fr) 340px;
+    grid-template-columns: minmax(0, 1fr);
     gap: clamp(32px, 4vw, 72px);
-  }
-  .research-aside { min-width: 0; }
-  .research-aside-sticky {
-    position: sticky;
-    top: calc(72px + 36px);
-    display: flex;
-    flex-direction: column;
-    gap: 16px;
-  }
-  .research-aside-note {
-    font-size: 10px;
-    line-height: 1.8;
-    letter-spacing: 0.12em;
-    text-transform: uppercase;
-    color: var(--muted);
-    min-height: 2.6em;
   }
   .research-list { border-top: 1px solid var(--line); }
   .research-row {
     display: grid;
     grid-template-columns: 72px minmax(0, 360px) minmax(0, 1fr) 48px;
     gap: 24px;
-    padding: 30px 0;
+    padding: 30px 0 30px 16px;
     border-bottom: 1px solid var(--line);
     align-items: start;
     transition: background-color var(--t), box-shadow var(--t);
@@ -399,55 +349,7 @@ const pis = piPeople();
     transform: rotate(45deg) scale(1.2);
   }
 
-  /* Index readout (replaces ASCII panel) */
-  .index-readout {
-    border: 1px solid var(--line-strong);
-    padding: 22px 20px 18px;
-    background: rgba(251, 250, 247, 0.03);
-  }
-  .index-readout-top {
-    display: flex;
-    align-items: center;
-    gap: 10px;
-    font-size: 9px;
-    letter-spacing: 0.16em;
-    text-transform: uppercase;
-    color: #a7aab1;
-    margin-bottom: 22px;
-  }
-  .index-readout-dot {
-    width: 6px; height: 6px; background: var(--cobalt-bright);
-    box-shadow: 0 0 0 4px rgba(143, 164, 255, 0.12);
-    flex: 0 0 auto;
-  }
-  .index-readout-live { margin-left: auto; color: var(--cobalt-bright); }
-  .index-readout-num {
-    font-size: clamp(56px, 6vw, 88px);
-    line-height: 0.85;
-    letter-spacing: -0.04em;
-    color: #f3f2ee;
-    margin-bottom: 14px;
-  }
-  .index-readout-title {
-    font-size: 18px;
-    line-height: 1.35;
-    letter-spacing: -0.01em;
-    color: #d5d7dc;
-    min-height: 2.7em;
-    max-width: 18ch;
-    margin-bottom: 24px;
-  }
-  .index-readout-bar { display: flex; gap: 6px; margin-bottom: 18px; }
-  .index-readout-seg {
-    height: 2px; flex: 1; background: rgba(251, 250, 247, 0.16);
-    transition: background-color var(--t);
-  }
-  .index-readout-seg.active { background: var(--cobalt-bright); }
-  .index-readout-foot {
-    display: flex; justify-content: space-between; gap: 12px;
-    font-size: 9px; letter-spacing: 0.14em; text-transform: uppercase; color: #8f939b;
-    padding-top: 14px; border-top: 1px solid var(--line);
-  }
+
 
   /* Publications */
   .pub-list { border-top: 1px solid var(--line); }
@@ -513,8 +415,6 @@ const pis = piPeople();
   @media (max-width: 980px) {
     .about-details { grid-template-columns: repeat(2, minmax(0, 1fr)); }
     .about-detail { margin-right: 20px; padding-right: 20px; }
-    .research-layout { grid-template-columns: 1fr; }
-    .research-aside { display: none; }
     .research-row { grid-template-columns: 56px minmax(0, 1fr) 28px; gap: 10px 18px; }
     .research-desc { grid-column: 2 / -1; }
     .research-marker { grid-column: 3; grid-row: 1; }
@@ -527,7 +427,8 @@ const pis = piPeople();
   @media (max-width: 640px) {
     .about-details { grid-template-columns: 1fr; }
     .about-detail { margin-right: 0; padding-right: 0; }
-    .research-row { grid-template-columns: 42px minmax(0, 1fr); }
+    .research-row { grid-template-columns: 42px minmax(0, 1fr); gap: 8px 14px; padding: 22px 0; }
+    .research-title { grid-column: 1 / -1; max-width: none; }
     .research-marker { display: none; }
     .research-desc { grid-column: 1 / -1; }
   }
