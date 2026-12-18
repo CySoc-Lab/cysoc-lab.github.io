@@ -17,7 +17,7 @@ const profileLinks = [
   person.linkedin ? { label: 'LinkedIn', href: person.linkedin, value: 'LinkedIn profile' } : null,
 ].filter(Boolean) as { label: string; href: string; value: string }[];
 ---
-<Base title={person.name} description={`${person.name} — ${person.role} at CySoc Lab, Deakin University GIFT City.`}>
+<Base title={person.name} description={`${person.name} — ${person.role} at CYSOC LAB, Deakin University GIFT City.`}>
   <section class="profile-hero">
     <div class="container">
       <a class="back-link mono" href="/people/"><span aria-hidden="true">&larr;</span> All people</a>
@@ -30,7 +30,7 @@ const profileLinks = [
               <div class="profile-monogram" aria-hidden="true">
                 <div class="monogram-frame">
                   <span class="monogram-initials">{initials(person.name)}</span>
-                  <span class="monogram-mark">CySoc</span>
+                  <span class="monogram-mark">CYSOC</span>
                 </div>
               </div>
             )}

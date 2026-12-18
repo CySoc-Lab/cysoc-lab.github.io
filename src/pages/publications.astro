@@ -12,9 +12,10 @@ const filters = [
 
 const slug = (s: string) => s.toLowerCase().replace(/[^a-z0-9]+/g, '-').replace(/^-|-$/g, '').slice(0, 72);
 ---
-<Base title="Publications" description="Publications and preprints from CySoc Lab on cybersecurity, quantum-resilient systems, social platforms, and digital forensics.">
+<Base title="Publications" description="Publications and preprints from CYSOC LAB on cybersecurity, quantum-resilient systems, social platforms, and digital forensics.">
   <section class="page-hero">
     <div class="container">
+      <a class="back-link mono reveal" href="/"><span aria-hidden="true">&larr;</span> Home</a>
       <p class="page-eyebrow mono reveal"><span class="eyebrow-line"></span><span data-scramble>Publications</span></p>
       <h1 class="page-title reveal">Research output.</h1>
       <p class="page-lead reveal">
@@ -104,6 +105,7 @@ const slug = (s: string) => s.toLowerCase().replace(/[^a-z0-9]+/g, '-').replace(
   .pub-count { font-size: 12px; color: var(--muted); letter-spacing: 0.06em; padding-top: 8px; }
   .pub-list { border-top: 1px solid var(--line); }
   .pub-row { display: grid; grid-template-columns: 72px minmax(0, 1fr); gap: 24px; padding: 28px 0; border-bottom: 1px solid var(--line); align-items: start; }
+  .pub-row > * { min-width: 0; }
   .pub-year { font-size: 12px; color: var(--muted); letter-spacing: 0.06em; padding-top: 5px; }
   .pub-meta { display: flex; flex-wrap: wrap; gap: 10px 14px; align-items: center; margin-bottom: 10px; }
   .pub-badge { font-size: 11px; letter-spacing: 0.06em; color: var(--cobalt-soft); text-transform: uppercase; }
@@ -114,7 +116,8 @@ const slug = (s: string) => s.toLowerCase().replace(/[^a-z0-9]+/g, '-').replace(
   .pub-title-link:hover { text-decoration-color: var(--cobalt-bright); color: #ffffff; }
   .pub-authors { color: #d5d7dc; font-size: 15px; line-height: 1.75; margin-bottom: 6px; }
   .pub-venue { color: #a7aab1; font-size: 14px; line-height: 1.75; max-width: 920px; }
-  .pub-linkline { margin-top: 10px; font-size: 12px; }
+  .pub-linkline { margin-top: 10px; font-size: 12px; overflow-wrap: anywhere; word-break: break-word; }
+  .pub-linkline a { overflow-wrap: anywhere; word-break: break-word; }
   .pub-note { margin-top: 10px; font-size: 11px; color: #a7aab1; line-height: 1.7; max-width: 800px; }
   @media (max-width: 700px) { .pub-row { grid-template-columns: 1fr; gap: 8px; } .pub-year { padding-top: 0; } }
 </style>

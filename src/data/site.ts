@@ -1,9 +1,9 @@
 export const site = {
-  name: 'CySoc Lab',
-  longName: 'CySoc — Cybersecurity and Social Systems Lab',
+  name: 'CYSOC LAB',
+  longName: 'CYSOC — Cybersecurity and Social Systems Lab',
   url: 'https://cysoc-lab.github.io',
   description:
-    'CySoc is an interdisciplinary cybersecurity and social systems research lab at Deakin University, GIFT City, India. We study cybercrime, quantum-resilient security, trust and online safety, and information dynamics.',
+    'CYSOC is an interdisciplinary cybersecurity and social systems research lab at Deakin University, GIFT City, India. We study cybercrime, AI, quantum-resilient security, trust and online safety, and information dynamics.',
   institution: 'Deakin University',
   location: 'GIFT City, India',
   office: 'Site Office, Gift Aspire-3, Gujarat International Finance Tec-City, Gujarat 382355',

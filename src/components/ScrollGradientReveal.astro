@@ -74,8 +74,8 @@ const placement = (pos: string) => {
     top: isCenter ? '50%' : isTop ? pad : 'auto',
     bottom: !isCenter && !isTop ? pad : 'auto',
     'text-align': midX ? 'center' : 'left',
-    'max-width': midX ? '90%' : 'none',
-    width: midX ? 'max-content' : 'auto',
+    'max-width': midX ? 'min(92vw, 1100px)' : 'calc(100% - 40px)',
+    width: midX ? 'min(92vw, 1100px)' : 'auto',
   };
   const base = `translate(${midX ? '-50%' : '0'}, ${isCenter ? '-50%' : '0'})`;
   return { style: Object.entries(style).map(([k,v]) => `${k}:${v}`).join(';'), base };
