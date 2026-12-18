@@ -1,0 +1,167 @@
+---
+import type { Person } from '../data/site';
+import { initials } from '../data/site';
+
+interface Props {
+  person: Person;
+  size?: 'large' | 'small';
+  showRole?: boolean;
+}
+const { person, size = 'small', showRole = true } = Astro.props;
+const href = `/people/${person.slug}/`;
+---
+<a class:list={['person-card', `size-${size}`]} href={href}>
+  <div class="person-media">
+    {person.photo ? (
+      <img
+        src={person.photo}
+        alt={`Portrait of ${person.name}`}
+        width={size === 'large' ? 600 : 480}
+        height={size === 'large' ? 750 : 600}
+        loading="lazy"
+        decoding="async"
+        class="person-photo"
+      />
+    ) : (
+      <div class="person-monogram" aria-hidden="true">
+        <div class="monogram-frame">
+          <span class="monogram-initials">{initials(person.name)}</span>
+          <span class="monogram-mark">CySoc</span>
+        </div>
+      </div>
+    )}
+    <div class="person-media-overlay" aria-hidden="true"></div>
+  </div>
+  <div class="person-meta">
+    <p class="person-name">{person.name}</p>
+    {showRole && <p class="person-role">{person.role}</p>}
+    <p class="person-short">{person.shortBio}</p>
+  </div>
+</a>
+
+<style>
+  .person-card {
+    display: flex;
+    flex-direction: column;
+    min-width: 0;
+    color: inherit;
+    group: person-card;
+  }
+  .person-media {
+    position: relative;
+    aspect-ratio: 4 / 5;
+    overflow: hidden;
+    background: #eceae5;
+    border: 1px solid var(--line);
+    transition: border-color var(--t);
+  }
+  .person-card:hover .person-media { border-color: var(--cobalt); }
+  :global(.section-dark) .person-card:hover .person-media { border-color: var(--cobalt-bright); }
+  .person-photo {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+  }
+  .person-media-overlay {
+    position: absolute;
+    inset: 0;
+    box-shadow: inset 0 0 0 1px rgba(255,255,255,0.04);
+    pointer-events: none;
+  }
+  .person-media::before,
+  .person-media::after {
+    content: '';
+    position: absolute;
+    width: 14px;
+    height: 14px;
+    z-index: 2;
+    pointer-events: none;
+  }
+  .person-media::before {
+    top: 10px;
+    left: 10px;
+    border-top: 1px solid rgba(23,24,27,0.28);
+    border-left: 1px solid rgba(23,24,27,0.28);
+  }
+  .person-media::after {
+    bottom: 10px;
+    right: 10px;
+    border-bottom: 1px solid rgba(23,24,27,0.28);
+    border-right: 1px solid rgba(23,24,27,0.28);
+  }
+  .person-monogram {
+    position: absolute;
+    inset: 0;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    background: #f0efea;
+  }
+  .monogram-frame {
+    width: min(58%, 220px);
+    aspect-ratio: 1;
+    border: 1px solid rgba(23,24,27,0.65);
+    position: relative;
+    display: flex;
+    align-items: flex-end;
+    padding: 18px;
+  }
+  .monogram-frame::before {
+    content: '';
+    position: absolute;
+    right: -1px;
+    top: 18%;
+    width: 1px;
+    height: 28%;
+    background: #f0efea;
+  }
+  .monogram-initials {
+    font-family: 'Schibsted Grotesk', sans-serif;
+    font-size: clamp(28px, 4vw, 44px);
+    font-weight: 500;
+    letter-spacing: -0.02em;
+    color: #17181b;
+    line-height: 1;
+  }
+  .monogram-mark {
+    position: absolute;
+    top: 16px;
+    left: 16px;
+    font-family: 'IBM Plex Mono', ui-monospace, monospace;
+    font-size: 10px;
+    letter-spacing: 0.12em;
+    text-transform: uppercase;
+    color: #72767e;
+  }
+  .person-meta {
+    padding: 16px 0 0;
+    min-width: 0;
+  }
+  .person-name {
+    font-size: 22px;
+    line-height: 1.2;
+    letter-spacing: -0.02em;
+    font-weight: 550;
+    margin-bottom: 6px;
+    color: var(--bone);
+  }
+  .size-small .person-name { font-size: 19px; }
+  .person-role {
+    font-family: 'IBM Plex Mono', ui-monospace, monospace;
+    font-size: 10px;
+    line-height: 1.6;
+    letter-spacing: 0.14em;
+    text-transform: uppercase;
+    color: var(--cobalt-soft);
+    margin-bottom: 10px;
+  }
+  .person-short {
+    font-size: 14px;
+    line-height: 1.75;
+    color: var(--muted);
+    max-width: 34ch;
+  }
+  .size-large .person-short { max-width: 44ch; font-size: 15px; }
+  .person-card:hover .person-name { color: var(--cobalt); }
+  :global(.section-dark) .person-card:hover .person-name { color: #ffffff; }
+</style>

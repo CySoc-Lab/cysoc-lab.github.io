@@ -1,0 +1,53 @@
+---
+import Base from '../layouts/Base.astro';
+import { tools } from '../data/site';
+---
+<Base title="Tools" description="Tools and datasets from CySoc Lab, including cybersecurity resources and the YTCommentVerse corpus.">
+  <section class="page-hero">
+    <div class="container">
+      <p class="page-eyebrow mono reveal"><span class="eyebrow-line"></span><span data-scramble>Tools &amp; Datasets</span></p>
+      <h1 class="page-title reveal">Resources.</h1>
+      <p class="page-lead reveal">Small tools, datasets, and community resources released by the lab.</p>
+    </div>
+  </section>
+
+  <section class="section section-dark">
+    <div class="container">
+      <div class="tools-list">
+        {tools.map((tool, i) => (
+          <article class="tool-row reveal">
+            <div class="tool-index mono">{String(i + 1).padStart(2, '0')}</div>
+            <div class="tool-main">
+              <h2 class="tool-title">{tool.title}</h2>
+              <p class="tool-desc">{tool.description}</p>
+            </div>
+            <div class="tool-link-wrap">
+              <a class="arrow-link" href={tool.href} target="_blank" rel="noopener noreferrer">
+                <span>{tool.linkLabel}</span>
+                <span class="arr" aria-hidden="true">&nearr;</span>
+              </a>
+            </div>
+          </article>
+        ))}
+      </div>
+    </div>
+  </section>
+</Base>
+
+<style>
+  .page-hero { padding: calc(72px + clamp(44px, 6vw, 96px)) 0 clamp(40px, 5vw, 72px); border-bottom: 1px solid var(--line); background: var(--ink-2); }
+  .page-eyebrow { font-size: 11px; letter-spacing: 0.16em; text-transform: uppercase; color: var(--muted); display: flex; align-items: center; gap: 14px; margin-bottom: 24px; }
+  .eyebrow-line { width: 28px; height: 1px; background: var(--cobalt); flex: 0 0 auto; }
+  .page-title { font-size: clamp(52px, 9vw, 132px); line-height: 0.92; letter-spacing: -0.05em; font-weight: 600; margin-bottom: 24px; max-width: 1100px; }
+  .page-lead { font-size: clamp(17px, 1.8vw, 20px); line-height: 1.75; color: #555960; max-width: 720px; }
+  .tools-list { border-top: 1px solid var(--line); }
+  .tool-row { display: grid; grid-template-columns: 64px minmax(0, 1fr) minmax(0, 320px); gap: 24px; padding: 32px 0; border-bottom: 1px solid var(--line); align-items: start; }
+  .tool-index { font-size: 12px; color: var(--cobalt-soft); letter-spacing: 0.08em; padding-top: 6px; }
+  .tool-title { font-size: clamp(28px, 3.2vw, 48px); line-height: 1.1; letter-spacing: -0.03em; font-weight: 550; margin-bottom: 12px; color: #f3f2ee; }
+  .tool-desc { color: #b8bbc2; font-size: 16px; line-height: 1.85; max-width: 700px; }
+  .tool-link-wrap { padding-top: 10px; justify-self: end; text-align: right; }
+  @media (max-width: 900px) {
+    .tool-row { grid-template-columns: 42px minmax(0, 1fr); gap: 8px 16px; }
+    .tool-link-wrap { grid-column: 2; justify-self: start; text-align: left; padding-top: 0; }
+  }
+</style>

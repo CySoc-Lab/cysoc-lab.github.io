@@ -1,0 +1,53 @@
+---
+import Base from '../layouts/Base.astro';
+import { funding } from '../data/site';
+---
+<Base title="Funding" description="Grants and support received by CySoc Lab, Deakin University GIFT City.">
+  <section class="page-hero">
+    <div class="container">
+      <p class="page-eyebrow mono reveal"><span class="eyebrow-line"></span><span data-scramble>Funding</span></p>
+      <h1 class="page-title reveal">Grants &amp; support.</h1>
+      <p class="page-lead reveal">Research support from Deakin University, industry programs, and research centres.</p>
+    </div>
+  </section>
+
+  <section class="section section-dark">
+    <div class="container">
+      <div class="fund-list">
+        {funding.map((item, i) => (
+          <article class="fund-row reveal">
+            <div class="fund-index mono">{String(i + 1).padStart(2, '0')}</div>
+            <div class="fund-main">
+              <h2 class="fund-title">{item.title}</h2>
+              <p class="fund-meta"><span class="fund-funder">{item.funder}</span></p>
+            </div>
+            <div class="fund-side">
+              <p class="fund-amount mono">{item.amount}</p>
+              <p class="fund-years mono">{item.years}</p>
+            </div>
+          </article>
+        ))}
+      </div>
+    </div>
+  </section>
+</Base>
+
+<style>
+  .page-hero { padding: calc(72px + clamp(44px, 6vw, 96px)) 0 clamp(40px, 5vw, 72px); border-bottom: 1px solid var(--line); background: var(--ink-2); }
+  .page-eyebrow { font-size: 11px; letter-spacing: 0.16em; text-transform: uppercase; color: var(--muted); display: flex; align-items: center; gap: 14px; margin-bottom: 24px; }
+  .eyebrow-line { width: 28px; height: 1px; background: var(--cobalt); flex: 0 0 auto; }
+  .page-title { font-size: clamp(52px, 9vw, 132px); line-height: 0.92; letter-spacing: -0.05em; font-weight: 600; margin-bottom: 24px; max-width: 1100px; }
+  .page-lead { font-size: clamp(17px, 1.8vw, 20px); line-height: 1.75; color: #555960; max-width: 720px; }
+  .fund-list { border-top: 1px solid var(--line); }
+  .fund-row { display: grid; grid-template-columns: 64px minmax(0, 1fr) minmax(180px, 280px); gap: 24px; padding: 30px 0; border-bottom: 1px solid var(--line); align-items: start; }
+  .fund-index { font-size: 12px; color: var(--cobalt-soft); letter-spacing: 0.08em; padding-top: 5px; }
+  .fund-title { font-size: clamp(22px, 2.6vw, 36px); line-height: 1.2; letter-spacing: -0.025em; font-weight: 500; margin-bottom: 10px; max-width: 860px; color: #f3f2ee; }
+  .fund-funder { color: #b8bbc2; font-size: 15px; line-height: 1.75; }
+  .fund-side { text-align: right; padding-top: 2px; }
+  .fund-amount { font-size: 15px; color: #f3f2ee; letter-spacing: 0.01em; margin-bottom: 8px; }
+  .fund-years { font-size: 12px; color: #a7aab1; letter-spacing: 0.06em; }
+  @media (max-width: 800px) {
+    .fund-row { grid-template-columns: 42px minmax(0, 1fr); gap: 8px 16px; }
+    .fund-side { grid-column: 2; text-align: left; padding-top: 0; }
+  }
+</style>

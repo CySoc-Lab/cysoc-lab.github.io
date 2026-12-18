@@ -1,0 +1,534 @@
+---
+import Base from '../layouts/Base.astro';
+import LatticeHero from '../components/LatticeHero.astro';
+import PersonCard from '../components/PersonCard.astro';
+import ScrollGradientReveal from '../components/ScrollGradientReveal.astro';
+import { site, researchAreas, publications, news, piPeople } from '../data/site';
+
+const recent = publications.slice(0, 4);
+const pis = piPeople();
+---
+<Base>
+  <LatticeHero />
+
+  <ScrollGradientReveal
+    beforeColor="#fbfaf7"
+    gradient={['#e8ecf8', '#b7c6f0', '#5c7de0', '#2f54d8']}
+    afterColor="#17181b"
+    scrollLength={2.4}
+    waveHeight={0.6}
+    waveWidth={0.34}
+    wavePosition={0.5}
+    softness={0.4}
+    grain={4}
+    smoothness={0.12}
+    beforeText=""
+    afterText="About Us"
+    afterTextColor="#f3f2ee"
+    afterTextColor2="rgba(243,242,238,0.55)"
+    beforePosition="center"
+    afterPosition="center"
+    fontSize={88}
+    tabletFontSize={60}
+    phoneFontSize={42}
+    fontWeight={600}
+    fontFamily="'Schibsted Grotesk', ui-sans-serif, system-ui, sans-serif"
+    letterSpacing="-0.05em"
+    lineHeight={1.0}
+    label="About reveal"
+  />
+
+  <section class="section about" id="about">
+    <div class="container">
+      <div class="section-head reveal">
+        <div class="section-head-left">
+          <p class="section-num mono">00</p>
+          <p class="section-index"><span class="mono">00 /</span> <span data-scramble>About</span></p>
+        </div>
+        <div>
+          <p class="section-lead">
+            CySoc (<strong>Cy</strong>bersecurity and <strong>SOC</strong>ial Systems) Lab is an interdisciplinary
+            group exploring the intersection of cybersecurity, quantum computing, and social systems. Our work
+            integrates machine learning, quantum-inspired algorithms, and trust modelling to address modern
+            challenges in cybersecurity and online social systems.
+          </p>
+        </div>
+      </div>
+
+      <div class="about-grid">
+        <div class="about-details reveal">
+          <div class="about-detail">
+            <p class="about-detail-label mono">Location</p>
+            <p class="about-detail-value">GIFT City, Gujarat, India</p>
+          </div>
+          <div class="about-detail">
+            <p class="about-detail-label mono">Institution</p>
+            <p class="about-detail-value">Deakin University</p>
+          </div>
+          <div class="about-detail">
+            <p class="about-detail-label mono">Focus</p>
+            <p class="about-detail-value">Cybercrime, post-quantum security, trust, social platforms, digital forensics</p>
+          </div>
+          <div class="about-detail">
+            <p class="about-detail-label mono">Contact</p>
+            <p class="about-detail-value about-emails">
+              {site.emails.map((e) => <a class="text-link" href={`mailto:${e}`}>{e}</a>)}
+            </p>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="section research section-dark" id="research">
+    <div class="container">
+      <div class="section-head reveal">
+        <div class="section-head-left">
+          <p class="section-num mono">01</p>
+          <p class="section-index"><span class="mono">01 /</span> <span data-scramble>Research</span></p>
+          <p class="section-meta mono">05 AREAS · ACTIVE</p>
+        </div>
+        <div>
+          <h2 class="section-title">Five areas. One connected problem space.</h2>
+          <p class="section-lead">
+            From quantum-resilient defence to the dynamics of online trust, our work spans the technical and
+            human layers of digital systems.
+          </p>
+        </div>
+      </div>
+
+      <div class="research-layout">
+        <div class="research-list" data-research-list>
+          {researchAreas.map((area) => (
+            <article class="research-row reveal" data-cluster={String(Number(area.index) - 1)} tabindex="0">
+              <div class="research-index mono">{area.index}</div>
+              <h3 class="research-title">{area.title}</h3>
+              <p class="research-desc">{area.description}</p>
+              <div class="research-marker" aria-hidden="true">
+                <span class="research-marker-dot"></span>
+              </div>
+            </article>
+          ))}
+        </div>
+
+        <aside class="research-aside" data-research-aside>
+          <div class="research-aside-sticky">
+            <div class="index-readout">
+              <div class="index-readout-top mono">
+                <span class="index-readout-dot" aria-hidden="true"></span>
+                <span>INDEX / ACTIVE</span>
+                <span class="index-readout-live">LIVE</span>
+              </div>
+              <p class="index-readout-num mono" data-research-num>01</p>
+              <p class="index-readout-title" data-research-title>Cybercrime &amp; Quantum-Resilient Security</p>
+              <div class="index-readout-bar" aria-hidden="true">
+                {researchAreas.map((_, i) => (
+                  <span class:list={['index-readout-seg', { active: i === 0 }]} data-research-seg={i}></span>
+                ))}
+              </div>
+              <div class="index-readout-foot mono">
+                <span>{String(researchAreas.length).padStart(2, '0')} AREAS</span>
+                <span>GIFT CITY</span>
+              </div>
+            </div>
+          </div>
+        </aside>
+      </div>
+    </div>
+  </section>
+
+  <section class="section selected-pubs">
+    <div class="container">
+      <div class="section-head reveal">
+        <div class="section-head-left">
+          <p class="section-num mono">02</p>
+          <p class="section-index"><span class="mono">02 /</span> <span data-scramble>Publications</span></p>
+        </div>
+        <div>
+          <h2 class="section-title">Recent work.</h2>
+          <p class="section-lead">Selected papers and preprints from the lab. Full list on the publications page.</p>
+        </div>
+      </div>
+
+      <div class="pub-list">
+        {recent.map((pub) => (
+          <article class="pub-row reveal">
+            <div class="pub-year mono">{pub.year}</div>
+            <div class="pub-body">
+              <div class="pub-meta">
+                <span class="pub-badge mono">{pub.badge}</span>
+                <span class="pub-type mono">{pub.type}</span>
+              </div>
+              <h3 class="pub-title">
+                {pub.href ? (
+                  <a class="pub-title-link" href={pub.href} target={pub.href.startsWith('http') ? '_blank' : undefined} rel={pub.href.startsWith('http') ? 'noopener noreferrer' : undefined}>
+                    {pub.title}
+                  </a>
+                ) : (
+                  pub.title
+                )}
+              </h3>
+              <p class="pub-authors">{pub.authors}</p>
+              <p class="pub-venue">{pub.venue}</p>
+            </div>
+          </article>
+        ))}
+      </div>
+
+      <div class="section-cta reveal">
+        <a class="arrow-link" href="/publications/"><span>All publications</span> <span class="arr" aria-hidden="true">&rarr;</span></a>
+      </div>
+    </div>
+  </section>
+
+  <section class="section people-preview section-dark">
+    <div class="container">
+      <div class="section-head reveal">
+        <div class="section-head-left">
+          <p class="section-num mono">03</p>
+          <p class="section-index"><span class="mono">03 /</span> <span data-scramble>People</span></p>
+        </div>
+        <div>
+          <h2 class="section-title">The lab.</h2>
+          <p class="section-lead">
+            A small, focused group of researchers working across cybersecurity, cryptography, AI, and online social systems.
+          </p>
+        </div>
+      </div>
+
+      <div class="pi-grid">
+        {pis.map((person) => (
+          <div class="reveal">
+            <PersonCard person={person} size="large" />
+          </div>
+        ))}
+      </div>
+
+      <div class="section-cta reveal">
+        <a class="arrow-link" href="/people/"><span>All people</span> <span class="arr" aria-hidden="true">&rarr;</span></a>
+      </div>
+    </div>
+  </section>
+
+  <section class="section news">
+    <div class="container">
+      <div class="section-head reveal">
+        <div class="section-head-left">
+          <p class="section-num mono">04</p>
+          <p class="section-index"><span class="mono">04 /</span> <span data-scramble>Notes</span></p>
+        </div>
+        <div>
+          <h2 class="section-title">Updates.</h2>
+        </div>
+      </div>
+
+      <div class="news-list">
+        {news.map((item) => (
+          <article class="news-row reveal">
+            <p class="news-date mono">{item.date}</p>
+            <p class="news-detail">{item.details}</p>
+          </article>
+        ))}
+      </div>
+    </div>
+  </section>
+</Base>
+
+<script>
+  // Research rows drive the lattice cluster + index readout.
+  const rows = Array.from(document.querySelectorAll<HTMLElement>('[data-research-list] [data-cluster]'));
+  const numEl = document.querySelector<HTMLElement>('[data-research-num]');
+  const titleEl = document.querySelector<HTMLElement>('[data-research-title]');
+  const segs = Array.from(document.querySelectorAll<HTMLElement>('[data-research-seg]'));
+  const titles = rows.map((row) => row.querySelector('.research-title')?.textContent?.trim() || '');
+
+  const setCluster = (value: number | null) => {
+    const fn = (window as any).__cysocSetCluster;
+    if (typeof fn === 'function') fn(value);
+  };
+
+  let active: HTMLElement | null = null;
+  const setActive = (row: HTMLElement | null) => {
+    if (row === active) return;
+    active?.removeAttribute('data-active');
+    row?.setAttribute('data-active', '');
+    active = row;
+    if (!row) return;
+    const cluster = Number(row.dataset.cluster);
+    setCluster(cluster);
+    if (numEl) numEl.textContent = String(cluster + 1).padStart(2, '0');
+    if (titleEl) titleEl.textContent = titles[cluster] || '';
+    segs.forEach((seg, i) => seg.classList.toggle('active', i <= cluster));
+  };
+
+  const io = new IntersectionObserver(
+    (entries) => {
+      for (const entry of entries) {
+        if (entry.isIntersecting) setActive(entry.target as HTMLElement);
+      }
+    },
+    { rootMargin: '-42% 0px -42% 0px', threshold: 0 },
+  );
+  rows.forEach((row) => io.observe(row));
+
+  rows.forEach((row) => {
+    const cluster = Number(row.dataset.cluster);
+    const restore = () => setCluster(active ? Number(active.dataset.cluster) : null);
+    row.addEventListener('mouseenter', () => setCluster(cluster));
+    row.addEventListener('mouseleave', restore);
+    row.addEventListener('focusin', () => setCluster(cluster));
+    row.addEventListener('focusout', restore);
+  });
+</script>
+
+<style>
+  .about-grid {
+    max-width: 100%;
+  }
+  .about-details {
+    display: grid;
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+    gap: 0;
+    border-top: 1px solid var(--line);
+  }
+  .about-detail {
+    padding: 22px 24px 22px 0;
+    border-bottom: 1px solid var(--line);
+    margin-right: 24px;
+  }
+  .about-detail-label {
+    font-size: 11px;
+    letter-spacing: 0.12em;
+    text-transform: uppercase;
+    color: var(--muted);
+    margin-bottom: 10px;
+  }
+  .about-detail-value {
+    font-size: 16px;
+    line-height: 1.75;
+    color: #3f434b;
+    max-width: 34ch;
+  }
+  .about-emails { display: flex; flex-direction: column; gap: 8px; max-width: none; }
+  .about-emails a { word-break: break-word; }
+
+  /* Research */
+  .research-layout {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) 340px;
+    gap: clamp(32px, 4vw, 72px);
+  }
+  .research-aside { min-width: 0; }
+  .research-aside-sticky {
+    position: sticky;
+    top: calc(72px + 36px);
+    display: flex;
+    flex-direction: column;
+    gap: 16px;
+  }
+  .research-aside-note {
+    font-size: 10px;
+    line-height: 1.8;
+    letter-spacing: 0.12em;
+    text-transform: uppercase;
+    color: var(--muted);
+    min-height: 2.6em;
+  }
+  .research-list { border-top: 1px solid var(--line); }
+  .research-row {
+    display: grid;
+    grid-template-columns: 72px minmax(0, 360px) minmax(0, 1fr) 48px;
+    gap: 24px;
+    padding: 30px 0;
+    border-bottom: 1px solid var(--line);
+    align-items: start;
+    transition: background-color var(--t), box-shadow var(--t);
+    outline: none;
+  }
+  .research-row:hover,
+  .research-row:focus-visible,
+  .research-row[data-active] {
+    background: rgba(251, 250, 247, 0.04);
+  }
+  .research-row[data-active] {
+    box-shadow: inset 2px 0 0 var(--cobalt-bright);
+  }
+  .research-index {
+    font-size: 13px;
+    letter-spacing: 0.1em;
+    color: var(--cobalt-soft);
+    padding-top: 6px;
+    transition: color var(--t);
+  }
+  .research-row[data-active] .research-index,
+  .research-row:hover .research-index {
+    color: var(--cobalt-bright);
+  }
+  .research-title {
+    font-size: clamp(24px, 2.8vw, 38px);
+    line-height: 1.12;
+    letter-spacing: -0.03em;
+    font-weight: 550;
+    max-width: 420px;
+    color: #f3f2ee;
+  }
+  .research-desc {
+    color: #b8bbc2;
+    font-size: 16px;
+    line-height: 1.85;
+    max-width: 680px;
+    padding-top: 4px;
+  }
+  .research-marker {
+    display: flex;
+    justify-content: flex-end;
+    padding-top: 10px;
+  }
+  .research-marker-dot {
+    width: 7px;
+    height: 7px;
+    border: 1px solid #8a8e96;
+    transform: rotate(45deg);
+    transition: background-color var(--t), border-color var(--t), transform var(--t);
+  }
+  .research-row:hover .research-marker-dot,
+  .research-row:focus-visible .research-marker-dot,
+  .research-row[data-active] .research-marker-dot {
+    background: var(--cobalt-bright);
+    border-color: var(--cobalt-bright);
+    transform: rotate(45deg) scale(1.2);
+  }
+
+  /* Index readout (replaces ASCII panel) */
+  .index-readout {
+    border: 1px solid var(--line-strong);
+    padding: 22px 20px 18px;
+    background: rgba(251, 250, 247, 0.03);
+  }
+  .index-readout-top {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    font-size: 9px;
+    letter-spacing: 0.16em;
+    text-transform: uppercase;
+    color: #a7aab1;
+    margin-bottom: 22px;
+  }
+  .index-readout-dot {
+    width: 6px; height: 6px; background: var(--cobalt-bright);
+    box-shadow: 0 0 0 4px rgba(143, 164, 255, 0.12);
+    flex: 0 0 auto;
+  }
+  .index-readout-live { margin-left: auto; color: var(--cobalt-bright); }
+  .index-readout-num {
+    font-size: clamp(56px, 6vw, 88px);
+    line-height: 0.85;
+    letter-spacing: -0.04em;
+    color: #f3f2ee;
+    margin-bottom: 14px;
+  }
+  .index-readout-title {
+    font-size: 18px;
+    line-height: 1.35;
+    letter-spacing: -0.01em;
+    color: #d5d7dc;
+    min-height: 2.7em;
+    max-width: 18ch;
+    margin-bottom: 24px;
+  }
+  .index-readout-bar { display: flex; gap: 6px; margin-bottom: 18px; }
+  .index-readout-seg {
+    height: 2px; flex: 1; background: rgba(251, 250, 247, 0.16);
+    transition: background-color var(--t);
+  }
+  .index-readout-seg.active { background: var(--cobalt-bright); }
+  .index-readout-foot {
+    display: flex; justify-content: space-between; gap: 12px;
+    font-size: 9px; letter-spacing: 0.14em; text-transform: uppercase; color: #8f939b;
+    padding-top: 14px; border-top: 1px solid var(--line);
+  }
+
+  /* Publications */
+  .pub-list { border-top: 1px solid var(--line); }
+  .pub-row {
+    display: grid;
+    grid-template-columns: 72px minmax(0, 1fr);
+    gap: 24px;
+    padding: 24px 0;
+    border-bottom: 1px solid var(--line);
+    align-items: start;
+  }
+  .pub-year { font-size: 12px; color: var(--muted); letter-spacing: 0.06em; padding-top: 5px; }
+  .pub-meta { display: flex; flex-wrap: wrap; gap: 10px 14px; align-items: center; margin-bottom: 10px; }
+  .pub-badge {
+    font-size: 11px;
+    letter-spacing: 0.06em;
+    color: var(--cobalt-soft);
+    text-transform: uppercase;
+  }
+  .pub-type { font-size: 10px; letter-spacing: 0.1em; color: #72767e; text-transform: uppercase; }
+  .pub-type::before { content: '/ '; color: #9a9da5; }
+  .pub-title {
+    font-size: clamp(20px, 2vw, 26px);
+    line-height: 1.3;
+    letter-spacing: -0.01em;
+    font-weight: 500;
+    margin-bottom: 10px;
+    max-width: 980px;
+  }
+  .pub-title-link {
+    color: var(--bone);
+    text-decoration: underline;
+    text-decoration-color: rgba(47, 84, 216, 0.25);
+    text-underline-offset: 4px;
+    transition: text-decoration-color var(--t), color var(--t);
+  }
+  .pub-title-link:hover { text-decoration-color: var(--cobalt); color: var(--cobalt); }
+  .pub-authors { color: #3f434b; font-size: 15px; line-height: 1.75; margin-bottom: 6px; }
+  .pub-venue { color: var(--muted); font-size: 14px; line-height: 1.75; max-width: 920px; }
+  .section-cta { margin-top: 28px; }
+
+  /* People preview */
+  .pi-grid {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 32px;
+    max-width: 980px;
+  }
+
+  /* News */
+  .news-list { border-top: 1px solid var(--line); }
+  .news-row {
+    display: grid;
+    grid-template-columns: 140px minmax(0, 1fr);
+    gap: 24px;
+    padding: 20px 0;
+    border-bottom: 1px solid var(--line);
+    align-items: start;
+  }
+  .news-date { font-size: 12px; color: var(--muted); letter-spacing: 0.04em; padding-top: 4px; }
+  .news-detail { font-size: 17px; line-height: 1.8; color: #3f434b; max-width: 860px; }
+
+  @media (max-width: 980px) {
+    .about-details { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+    .about-detail { margin-right: 20px; padding-right: 20px; }
+    .research-layout { grid-template-columns: 1fr; }
+    .research-aside { display: none; }
+    .research-row { grid-template-columns: 56px minmax(0, 1fr) 28px; gap: 10px 18px; }
+    .research-desc { grid-column: 2 / -1; }
+    .research-marker { grid-column: 3; grid-row: 1; }
+  }
+  @media (max-width: 700px) {
+    .pi-grid { grid-template-columns: 1fr; max-width: 520px; }
+    .pub-row, .news-row { grid-template-columns: 1fr; gap: 8px; }
+    .pub-year, .news-date { padding-top: 0; }
+  }
+  @media (max-width: 640px) {
+    .about-details { grid-template-columns: 1fr; }
+    .about-detail { margin-right: 0; padding-right: 0; }
+    .research-row { grid-template-columns: 42px minmax(0, 1fr); }
+    .research-marker { display: none; }
+    .research-desc { grid-column: 1 / -1; }
+  }
+</style>

@@ -1,0 +1,25 @@
+{
+  "name": "cysoc-lab",
+  "type": "module",
+  "version": "1.0.0",
+  "private": true,
+  "description": "CySoc Lab — Cybersecurity and Social Systems Lab, Deakin University GIFT City",
+  "scripts": {
+    "dev": "astro dev",
+    "build": "astro build",
+    "preview": "astro preview",
+    "check": "astro check"
+  },
+  "dependencies": {
+    "@astrojs/sitemap": "^3.7.8",
+    "@fontsource-variable/schibsted-grotesk": "^5.3.1",
+    "@fontsource/ibm-plex-mono": "^5.3.2",
+    "animejs": "^5.1.0",
+    "astro": "^7.5.2",
+    "lenis": "^1.3.31",
+    "three": "^0.187.0"
+  },
+  "devDependencies": {
+    "@types/three": "^0.187.0"
+  }
+}

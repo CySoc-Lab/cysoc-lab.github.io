@@ -1,0 +1,20 @@
+---
+import Base from '../layouts/Base.astro';
+---
+<Base title="Page not found" description="The page you requested could not be found." noIndex={true}>
+  <section class="nf section-dark">
+    <div class="container nf-inner">
+      <p class="nf-code mono">404</p>
+      <h1 class="nf-title">This page does not exist.</h1>
+      <p class="nf-copy">The link may be broken, or the page may have moved.</p>
+      <a class="arrow-link" href="/"><span>Return home</span> <span class="arr" aria-hidden="true">&rarr;</span></a>
+    </div>
+  </section>
+</Base>
+
+<style>
+  .nf { min-height: 100svh; display: flex; align-items: center; padding: calc(72px + 48px) 0 72px; background: #17181b; color: #f3f2ee; }
+  .nf-code { font-size: 13px; letter-spacing: 0.16em; color: var(--cobalt-bright); margin-bottom: 18px; }
+  .nf-title { font-size: clamp(52px, 9vw, 132px); line-height: 0.92; letter-spacing: -0.05em; font-weight: 600; margin-bottom: 18px; max-width: 900px; color: #f3f2ee; }
+  .nf-copy { color: #b8bbc2; font-size: 18px; line-height: 1.8; margin-bottom: 28px; max-width: 520px; }
+</style>

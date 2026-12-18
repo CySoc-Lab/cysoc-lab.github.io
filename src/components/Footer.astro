@@ -1,0 +1,172 @@
+---
+import { site } from '../data/site';
+const year = new Date().getFullYear();
+---
+<footer class="site-footer section-dark">
+  <div class="container">
+    <div class="footer-top reveal">
+      <div class="footer-brand">
+        <p class="footer-name">CySoc Lab</p>
+        <p class="footer-desc">Cybersecurity &amp; Social Systems Lab<br />Deakin University, GIFT City, India</p>
+      </div>
+      <div class="footer-join">
+        <p class="footer-col-label mono">Join the lab</p>
+        <p class="footer-join-copy">We welcome enquiries from prospective Postdocs, PhD students, and research interns.</p>
+        <div class="footer-emails">
+          {site.emails.map((email) => (
+            <a class="text-link" href={`mailto:${email}`}>{email}</a>
+          ))}
+        </div>
+      </div>
+    </div>
+
+    <div class="footer-grid reveal">
+      <div class="footer-col">
+        <p class="footer-col-label mono">Navigate</p>
+        <ul class="footer-links">
+          <li><a href="/">Home</a></li>
+          <li><a href="/people/">People</a></li>
+          <li><a href="/publications/">Publications</a></li>
+          <li><a href="/funding/">Funding</a></li>
+          <li><a href="/tools/">Tools</a></li>
+        </ul>
+      </div>
+
+      <div class="footer-col">
+        <p class="footer-col-label mono">Online</p>
+        <ul class="footer-links">
+          <li><a href={site.github} target="_blank" rel="noopener noreferrer">GitHub</a></li>
+          {site.emails.map((email) => (
+            <li><a href={`mailto:${email}`}>{email}</a></li>
+          ))}
+        </ul>
+      </div>
+
+      <div class="footer-col">
+        <p class="footer-col-label mono">Location</p>
+        <p class="footer-address">
+          Site Office, Gift Aspire-3<br />
+          Gujarat International Finance Tec-City<br />
+          Gujarat 382355, India
+        </p>
+      </div>
+
+      <div class="footer-col">
+        <p class="footer-col-label mono">Institution</p>
+        <img class="deakin-logo" src="/brand/deakin-gift.webp" alt="Deakin University, GIFT City, India" width="150" height="74" loading="lazy" decoding="async" />
+      </div>
+    </div>
+
+    <div class="footer-bottom reveal">
+      <p class="footer-copy mono">© {year} CySoc Lab, Deakin University</p>
+      <p class="footer-note mono">GIFT City, India</p>
+    </div>
+  </div>
+</footer>
+
+<style>
+  .site-footer {
+    border-top: 1px solid var(--line);
+    padding: clamp(56px, 7vw, 100px) 0 28px;
+    background: #17181b;
+  }
+  .footer-top {
+    display: grid;
+    grid-template-columns: minmax(0, 0.9fr) minmax(0, 1.1fr);
+    gap: 40px;
+    padding-bottom: 40px;
+    border-bottom: 1px solid var(--line);
+    align-items: end;
+  }
+  .footer-name {
+    font-size: clamp(48px, 8vw, 112px);
+    font-weight: 600;
+    letter-spacing: -0.05em;
+    line-height: 0.9;
+    margin-bottom: 16px;
+    color: #f3f2ee;
+  }
+  .footer-desc {
+    color: #b8bbc2;
+    font-size: 15px;
+    line-height: 1.8;
+  }
+  .footer-col-label {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    font-size: 10px;
+    letter-spacing: 0.16em;
+    text-transform: uppercase;
+    color: #a7aab1;
+    margin-bottom: 14px;
+  }
+  .footer-col-label::before {
+    content: '';
+    width: 5px;
+    height: 5px;
+    background: var(--cobalt-bright);
+    flex: 0 0 auto;
+  }
+  .footer-join-copy {
+    color: #b8bbc2;
+    font-size: 15px;
+    line-height: 1.8;
+    max-width: 560px;
+    margin-bottom: 14px;
+  }
+  .footer-emails {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 10px 20px;
+  }
+  .footer-grid {
+    display: grid;
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+    gap: 32px;
+    padding: 36px 0;
+    border-bottom: 1px solid var(--line);
+    align-items: start;
+  }
+  .footer-links { display: flex; flex-direction: column; gap: 10px; }
+  .footer-links a {
+    color: #d5d7dc;
+    font-size: 14px;
+    line-height: 1.5;
+    transition: color var(--t);
+    word-break: break-word;
+  }
+  .footer-links a:hover { color: #ffffff; }
+  .footer-address {
+    color: #d5d7dc;
+    font-size: 14px;
+    line-height: 1.8;
+  }
+  .deakin-logo {
+    width: 150px;
+    height: auto;
+    display: block;
+    background: #f3f2ee;
+    padding: 10px 12px;
+  }
+  .footer-bottom {
+    display: flex;
+    justify-content: space-between;
+    gap: 16px;
+    padding-top: 20px;
+    flex-wrap: wrap;
+  }
+  .footer-copy, .footer-note {
+    font-size: 11px;
+    letter-spacing: 0.06em;
+    color: #8f939b;
+    text-transform: uppercase;
+  }
+  @media (max-width: 900px) {
+    .footer-top { grid-template-columns: 1fr; gap: 28px; }
+    .footer-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  }
+  @media (max-width: 560px) {
+    .footer-grid { grid-template-columns: 1fr; gap: 24px; }
+  }
+</style>

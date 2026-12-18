@@ -1,0 +1,220 @@
+---
+import Base from '../../layouts/Base.astro';
+import { people, initials, site } from '../../data/site';
+
+export function getStaticPaths() {
+  return people.map((person) => ({
+    params: { slug: person.slug },
+    props: { person },
+  }));
+}
+
+const { person } = Astro.props;
+const profileLinks = [
+  person.website ? { label: 'Website', href: person.website, value: person.website.replace(/^https?:\/\//, '').replace(/\/$/, '') } : null,
+  person.email ? { label: 'Email', href: `mailto:${person.email}`, value: person.email } : null,
+  person.github ? { label: 'GitHub', href: person.github, value: person.github.replace(/^https?:\/\//, '') } : null,
+  person.linkedin ? { label: 'LinkedIn', href: person.linkedin, value: 'LinkedIn profile' } : null,
+].filter(Boolean) as { label: string; href: string; value: string }[];
+---
+<Base title={person.name} description={`${person.name} — ${person.role} at CySoc Lab, Deakin University GIFT City.`}>
+  <section class="profile-hero">
+    <div class="container">
+      <a class="back-link mono" href="/people/"><span aria-hidden="true">&larr;</span> All people</a>
+      <div class="profile-grid">
+        <div class="profile-media reveal">
+          <div class="profile-photo-wrap">
+            {person.photo ? (
+              <img src={person.photo} alt={`Portrait of ${person.name}`} width="600" height="750" decoding="async" class="profile-photo" />
+            ) : (
+              <div class="profile-monogram" aria-hidden="true">
+                <div class="monogram-frame">
+                  <span class="monogram-initials">{initials(person.name)}</span>
+                  <span class="monogram-mark">CySoc</span>
+                </div>
+              </div>
+            )}
+          </div>
+        </div>
+
+        <div class="profile-copy reveal">
+          <p class="profile-eyebrow mono"><span class="eyebrow-line"></span>{person.group}</p>
+          <h1 class="profile-name">{person.name}</h1>
+          <p class="profile-role">{person.role}</p>
+
+          <div class="profile-bio">
+            {person.bio.map((para, i) => (
+              <p class:list={['profile-para', { 'profile-para-lead': i === 0 || i === 1 }]}>{para}</p>
+            ))}
+          </div>
+
+          {profileLinks.length > 0 && (
+            <div class="profile-links">
+              {profileLinks.map((link) => (
+                <a class="profile-link" href={link.href} target={link.href.startsWith('http') ? '_blank' : undefined} rel={link.href.startsWith('http') ? 'noopener noreferrer' : undefined}>
+                  <span class="profile-link-label mono">{link.label}</span>
+                  <span class="profile-link-value">{link.value}</span>
+                </a>
+              ))}
+            </div>
+          )}
+
+          {(person.position === 'pi') && (
+            <div class="profile-office">
+              <p class="profile-link-label mono">Office</p>
+              <p class="profile-office-value">Site Office, Gift Aspire-3<br />Gujarat International Finance Tec-City<br />Gujarat 382355</p>
+            </div>
+          )}
+        </div>
+      </div>
+    </div>
+  </section>
+</Base>
+
+<style>
+  .profile-hero {
+    padding: calc(72px + clamp(28px, 4vw, 56px)) 0 clamp(48px, 6vw, 96px);
+    min-height: 100svh;
+  }
+  .back-link {
+    display: inline-flex;
+    align-items: center;
+    gap: 10px;
+    font-size: 12px;
+    letter-spacing: 0.08em;
+    text-transform: uppercase;
+    color: var(--muted);
+    margin-bottom: 28px;
+    transition: color var(--t);
+  }
+  .back-link:hover { color: var(--bone); }
+  .profile-grid {
+    display: grid;
+    grid-template-columns: minmax(0, 460px) minmax(0, 1fr);
+    gap: clamp(28px, 5vw, 72px);
+    align-items: start;
+  }
+  .profile-photo-wrap {
+    position: relative;
+    aspect-ratio: 4 / 5;
+    background: #eceae5;
+    border: 1px solid var(--line);
+    overflow: hidden;
+  }
+  .profile-photo {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+  }
+  .profile-monogram {
+    position: absolute;
+    inset: 0;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    background: #f0efea;
+  }
+  .monogram-frame {
+    width: min(58%, 240px);
+    aspect-ratio: 1;
+    border: 1px solid rgba(23,24,27,0.65);
+    position: relative;
+    display: flex;
+    align-items: flex-end;
+    padding: 22px;
+  }
+  .monogram-frame::before {
+    content: '';
+    position: absolute;
+    right: -1px;
+    top: 18%;
+    width: 1px;
+    height: 28%;
+    background: #f0efea;
+  }
+  .monogram-initials {
+    font-size: clamp(34px, 4vw, 56px);
+    font-weight: 500;
+    color: #17181b;
+    line-height: 1;
+  }
+  .monogram-mark {
+    position: absolute;
+    top: 16px;
+    left: 16px;
+    font-family: 'IBM Plex Mono', ui-monospace, monospace;
+    font-size: 10px;
+    letter-spacing: 0.12em;
+    text-transform: uppercase;
+    color: #72767e;
+  }
+  .profile-eyebrow {
+    font-size: 11px;
+    letter-spacing: 0.16em;
+    text-transform: uppercase;
+    color: var(--muted);
+    display: flex;
+    align-items: center;
+    gap: 14px;
+    margin-bottom: 22px;
+  }
+  .eyebrow-line { width: 28px; height: 1px; background: var(--cobalt); flex: 0 0 auto; }
+  .profile-name {
+    font-size: clamp(48px, 7vw, 104px);
+    line-height: 0.94;
+    letter-spacing: -0.05em;
+    font-weight: 600;
+    margin-bottom: 18px;
+    max-width: 900px;
+  }
+  .profile-role {
+    font-family: 'IBM Plex Mono', ui-monospace, monospace;
+    font-size: 11px;
+    letter-spacing: 0.12em;
+    text-transform: uppercase;
+    color: #5f636b;
+    line-height: 1.7;
+    margin-bottom: 28px;
+  }
+  .profile-bio { display: flex; flex-direction: column; gap: 18px; max-width: 760px; }
+  .profile-para { font-size: 16px; line-height: 1.9; color: #3f434b; }
+  .profile-para-lead { color: #22252a; }
+  .profile-links {
+    margin-top: 32px;
+    border-top: 1px solid var(--line);
+  }
+  .profile-link {
+    display: grid;
+    grid-template-columns: 120px minmax(0, 1fr);
+    gap: 18px;
+    padding: 14px 0;
+    border-bottom: 1px solid var(--line);
+    align-items: baseline;
+    text-decoration: none;
+  }
+  .profile-link:hover .profile-link-value { color: var(--cobalt); text-decoration-color: rgba(47,84,216,0.45); }
+  .profile-link-label {
+    font-size: 11px;
+    letter-spacing: 0.1em;
+    text-transform: uppercase;
+    color: var(--muted);
+  }
+  .profile-link-value {
+    font-size: 15px;
+    color: #3f434b;
+    text-decoration: underline;
+    text-decoration-color: rgba(47,84,216,0.25);
+    text-underline-offset: 3px;
+    word-break: break-word;
+    transition: color var(--t), text-decoration-color var(--t);
+  }
+  .profile-office { margin-top: 28px; }
+  .profile-office-value { margin-top: 10px; color: #3f434b; line-height: 1.85; font-size: 15px; }
+  @media (max-width: 980px) {
+    .profile-grid { grid-template-columns: 1fr; }
+    .profile-photo-wrap { max-width: 460px; }
+  }
+  @media (max-width: 640px) {
+    .profile-link { grid-template-columns: 1fr; gap: 4px; }
+  }
+</style>
